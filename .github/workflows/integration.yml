@@ -1,0 +1,22 @@
+name: Workspace integration
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install 1.95.0 --profile minimal
+      - name: Check local dependencies
+        run: python3 scripts/check.py
+        env:
+          RUSTUP_TOOLCHAIN: "1.95.0"
