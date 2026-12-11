@@ -4,7 +4,9 @@ Optional development and integration checkout for the TokenSave ecosystem. Each 
 
 ## Getting started
 
-Install Git, Rust 1.95 or newer (respect component toolchain files), Python 3 and the native build prerequisites documented by each component.
+Install Git, Rust 1.100.1 or newer (use the latest stable release and respect component toolchain files), Python 3 and the native build prerequisites documented by each component.
+
+The current development baseline is Rust 1.100.1 (`20ddd0171`, 2026-11-25). Update the stable toolchain with `rustup update stable` and verify it with `rustc --version`.
 
 ```sh
 git clone --recurse-submodules https://github.com/tokensave-dev/tokensave-workspace.git
