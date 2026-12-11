@@ -28,7 +28,11 @@ From the workspace root:
 python3 scripts/check.py
 ```
 
-The check resolves CLI and MCP dependencies with local core/MCP overrides, verifies Cargo actually selected the local crates and runs cargo check for both hosts. It does not publish packages or replace the component release workflows. Cargo may update component lockfiles locally because the source changes from registry to path; do not commit those incidental changes. Use each repository's own test instructions for full test suites. Plugin and benchmark execution is not yet automated here.
+The check resolves CLI and MCP dependencies with local core/MCP overrides, verifies Cargo actually selected the local crates and runs cargo check for both hosts. It does not publish packages or replace the component release workflows. Cargo may update component lockfiles locally because the source changes from registry to path; do not commit those incidental changes. Use each repository's own test instructions for full test suites. CI also builds the locally patched CLI (`python3 scripts/check.py --build-cli`) and runs the Claude Code plugin contract and smoke tests with that binary on PATH, plus the shared Node.js packaging tests. Agent validation may skip when the agent CLI is absent. Native plugin tests and benchmark runner tests execute in separate jobs using their own published dependency pins; benchmark Python infrastructure tests and the runner's `info` smoke command also run. These are correctness checks, not performance measurements or signed-in agent sessions.
+
+### Dependency alignment
+
+At the initial workspace pins, CLI uses core 0.1.8 and MCP 0.2.5; the native plugin pins core 0.1.3 and MCP 0.1.1, and benchmarks pin core 0.1.5 and MCP 0.2.1. Local overrides cannot satisfy these older exact constraints. Align the consumer manifests and lockfiles in their respective repositories, verify API compatibility, and then advance workspace pins before enabling local Rust overrides for those consumers. Do not silently substitute registry dependencies in a local integration check.
 
 We deliberately avoid a top-level Cargo workspace: the component manifests own their profiles, lockfiles and libsql patches. Exact dependency version pins must match local crate versions before integration can succeed.
 
