@@ -10,13 +10,57 @@ jobs:
   integration:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           submodules: recursive
           persist-credentials: false
       - name: Install Rust
         run: rustup toolchain install 1.95.0 --profile minimal
       - name: Check local dependencies
-        run: python3 scripts/check.py
+        run: python3 scripts/check.py --build-cli
         env:
           RUSTUP_TOOLCHAIN: "1.95.0"
+      - name: Plugin contract and real CLI smoke tests
+        working-directory: plugins
+        shell: bash
+        run: |
+          export PATH="$GITHUB_WORKSPACE/cli/target/debug:$PATH"
+          tokensave --version
+          python3 -m unittest discover -s tests/claude-code -p 'test_*.py' -v
+      - name: Shared npm packaging tests
+        working-directory: plugins
+        run: node --test tests/shared/npm-binary.test.js
+  plugin-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Native plugin tests (published dependencies)
+        working-directory: plugins/claude-code/native
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo test --locked
+  benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install 1.95.0 --profile minimal
+      - name: Benchmark runner tests (published dependencies)
+        working-directory: benchmarks
+        env:
+          RUSTUP_TOOLCHAIN: "1.95.0"
+        run: |
+          cargo test --locked --tests --no-default-features --features lite
+          cargo run --locked --no-default-features --features lite --bin tokensave-bench -- info
+      - name: Benchmark Python infrastructure
+        working-directory: benchmarks
+        run: |
+          python3 -m unittest discover -s benchmarks/tests -v
+          python3 -m unittest discover -s scripts/resolver-precision -v
+          python3 -m unittest discover -s scripts -p 'test_*.py' -v
