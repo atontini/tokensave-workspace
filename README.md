@@ -34,7 +34,7 @@ The check resolves CLI and MCP dependencies with local core/MCP overrides, verif
 
 ### Dependency alignment
 
-At the initial workspace pins, CLI uses core 0.1.8 and MCP 0.2.5; the native plugin pins core 0.1.3 and MCP 0.1.1, and benchmarks pin core 0.1.5 and MCP 0.2.1. Local overrides cannot satisfy these older exact constraints. Align the consumer manifests and lockfiles in their respective repositories, verify API compatibility, and then advance workspace pins before enabling local Rust overrides for those consumers. Do not silently substitute registry dependencies in a local integration check.
+CLI 8.0.0-rc.6 uses Core 0.1.9 and MCP 0.2.6. Both match the workspace source pins. The native plugin uses published Core 0.1.3 and MCP 0.1.1. The benchmark runner uses published Core 0.1.5 and MCP 0.2.1. To enable local Rust overrides for either consumer, align its manifest and lockfile, verify API compatibility, and then advance its workspace pin.
 
 We deliberately avoid a top-level Cargo workspace: the component manifests own their profiles, lockfiles and libsql patches. Exact dependency version pins must match local crate versions before integration can succeed.
 
