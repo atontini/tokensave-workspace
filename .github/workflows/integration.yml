@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  WORKSPACE_RUST_VERSION: "1.100.1"
 jobs:
   integration:
     runs-on: ubuntu-latest
@@ -15,11 +17,11 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - name: Install Rust
-        run: rustup toolchain install 1.95.0 --profile minimal
+        run: rustup toolchain install "$WORKSPACE_RUST_VERSION" --profile minimal
       - name: Check local dependencies
         run: python3 scripts/check.py --build-cli
         env:
-          RUSTUP_TOOLCHAIN: "1.95.0"
+          RUSTUP_TOOLCHAIN: ${{ env.WORKSPACE_RUST_VERSION }}
       - name: Plugin contract and real CLI smoke tests
         working-directory: plugins
         shell: bash
@@ -50,11 +52,11 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - name: Install Rust
-        run: rustup toolchain install 1.95.0 --profile minimal
+        run: rustup toolchain install "$WORKSPACE_RUST_VERSION" --profile minimal
       - name: Benchmark runner tests (published dependencies)
         working-directory: benchmarks
         env:
-          RUSTUP_TOOLCHAIN: "1.95.0"
+          RUSTUP_TOOLCHAIN: ${{ env.WORKSPACE_RUST_VERSION }}
         run: |
           cargo test --locked --tests --no-default-features --features lite
           cargo run --locked --no-default-features --features lite --bin tokensave-bench -- info
