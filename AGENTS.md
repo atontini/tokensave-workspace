@@ -21,6 +21,14 @@ For development and integration testing in this workspace, you may use source fr
 
 Keep local overrides and any lockfile changes caused by switching dependency sources out of component commits. Component release builds follow their own dependency and publishing rules.
 
+## New language grammar support
+
+1. Define a minimum viable scope before implementation. Pick the language's most common constructs that matter to TokenSave's code graph. Start with named declarations, calls or references to them, and imports or equivalent cross-file links where the language has them. Record the supported constructs and known gaps in the PR.
+2. Verify that scope with small, representative fixtures through the normal indexing path. Assert the expected symbols and the exact targets of resolved references. Include a reference that should stay unresolved to catch false matches. Every in-scope case must pass.
+3. Before marking the language implemented, run a repeatable indexing benchmark on a pinned, representative sample of that language using a build that includes the proposed grammar. Reuse the `tokensave-benchmarks` runner and follow its reproducibility rules. Report the sample revision, build revision and features, exact command, run count, indexing time, and any failures in the PR.
+
+Once the fixtures pass and the benchmark run succeeds, describe support in terms of the verified scope. Until then, report it as experimental or incomplete.
+
 ## Rust toolchain
 
 Use the latest stable Rust toolchain for development, compilation, tests and linting. Verify the installed version with `rustc --version` before running Rust checks and update with `rustup update stable` when necessary. The current documented development baseline is Rust 1.100.1.
