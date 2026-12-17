@@ -21,6 +21,7 @@ git submodule update --init --recursive
 | [mcp](https://github.com/tokensave-dev/tokensave-mcp) | MCP server and agent hooks |
 | [plugins](https://github.com/tokensave-dev/tokensave-plugins) | Agent integrations |
 | [benchmarks](https://github.com/tokensave-dev/tokensave-benchmarks) | Evaluation and benchmarks |
+| [lite-treesitters](https://github.com/tokensave-dev/tokensave-lite-treesitters) | Lite Tree-sitter grammar bundle |
 
 ## Local integration checks
 
@@ -35,6 +36,8 @@ The check resolves CLI and MCP dependencies with local core/MCP overrides, verif
 ### Dependency alignment
 
 CLI 8.0.0-rc.6 uses Core 0.1.9 and MCP 0.2.6. Both match the workspace source pins. The native plugin uses published Core 0.1.3 and MCP 0.1.1. The benchmark runner uses published Core 0.1.5 and MCP 0.2.1. To enable local Rust overrides for either consumer, align its manifest and lockfile, verify API compatibility, and then advance its workspace pin.
+
+The Lite grammar submodule pins the source checkout for coordinated development. Cargo builds resolve the published grammar version recorded in each component's lockfile.
 
 We deliberately avoid a top-level Cargo workspace: the component manifests own their profiles, lockfiles and libsql patches. Exact dependency version pins must match local crate versions before integration can succeed.
 
