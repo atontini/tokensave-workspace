@@ -18,3 +18,7 @@
 	path = benchmarks
 	url = https://github.com/tokensave-dev/tokensave-benchmarks.git
 	branch = main
+[submodule "lite-treesitters"]
+	path = lite-treesitters
+	url = https://github.com/tokensave-dev/tokensave-lite-treesitters.git
+	branch = main
