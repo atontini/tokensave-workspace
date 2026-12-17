@@ -32,6 +32,19 @@ python3 scripts/check.py
 
 The check resolves CLI and MCP dependencies with local core/MCP overrides, verifies Cargo actually selected the local crates and runs cargo check for both hosts. It does not publish packages or replace the component release workflows. Cargo may update component lockfiles locally because the source changes from registry to path; do not commit those incidental changes. Use each repository's own test instructions for full test suites. CI also builds the locally patched CLI (`python3 scripts/check.py --build-cli`) and runs the Claude Code plugin contract and smoke tests with that binary on PATH, plus the shared Node.js packaging tests. Agent validation may skip when the agent CLI is absent. Native plugin tests and benchmark runner tests execute in separate jobs using their own published dependency pins; benchmark Python infrastructure tests and the runner's `info` smoke command also run. These are correctness checks, not performance measurements or signed-in agent sessions.
 
+### Test a local Lite grammar checkout
+
+When developing [tokensave-lite-treesitters](https://github.com/tokensave-dev/tokensave-lite-treesitters), clone it beside the workspace or use an existing checkout:
+
+```sh
+git clone https://github.com/tokensave-dev/tokensave-lite-treesitters.git ../tokensave-lite-treesitters
+python3 scripts/check.py --lite-grammars ../tokensave-lite-treesitters
+```
+
+The script selects the local crate version in the CLI and MCP lockfiles, verifies that both hosts use that checkout for the transitive dependency, and runs their Cargo checks. The local version must satisfy the hosts' dependency constraints. Use disposable component checkouts if you need to preserve pending lockfile edits. Include the grammar commit and workspace commit when reporting results.
+
+The [pure Rust Tree-sitter migration](https://github.com/tokensave-dev/tokensave-cli/issues/1213) has a separate integration path. Once beta consumes [tree-sitter-runtime-rs](https://github.com/tokensave-dev/tree-sitter-runtime-rs) and [tree-sitter-grammars-rs](https://github.com/tokensave-dev/tree-sitter-grammars-rs) together, use sibling checkouts to test their changes with that beta build.
+
 ### Dependency alignment
 
 CLI 8.0.0-rc.6 uses Core 0.1.9 and MCP 0.2.6. Both match the workspace source pins. The native plugin uses published Core 0.1.3 and MCP 0.1.1. The benchmark runner uses published Core 0.1.5 and MCP 0.2.1. To enable local Rust overrides for either consumer, align its manifest and lockfile, verify API compatibility, and then advance its workspace pin.
@@ -39,6 +52,8 @@ CLI 8.0.0-rc.6 uses Core 0.1.9 and MCP 0.2.6. Both match the workspace source pi
 We deliberately avoid a top-level Cargo workspace: the component manifests own their profiles, lockfiles and libsql patches. Exact dependency version pins must match local crate versions before integration can succeed.
 
 ## Contributing
+
+For a product change that also affects public guidance, use a sibling [tokensave-docs](https://github.com/tokensave-dev/tokensave-docs) checkout. Build and validate the documentation there, then link the component and docs PRs so the guidance can follow the relevant release.
 
 Submodules are checked out at pinned commits, normally in detached HEAD state. Create a branch inside the component before editing, open a PR in that component, and update the workspace pin only after the component commit is available upstream.
 
