@@ -15,6 +15,10 @@ Examples:
 
 Respect any additional component-specific contribution requirements. Do not rewrite existing commit history solely to enforce this convention.
 
+## Submodule pins
+
+Start workspace work from the recorded submodule revisions. Do not automatically advance submodules to their latest commits. Update only the pins required for the task, after the target commits are available upstream, and review those pin changes in a workspace PR.
+
 ## Upstream source dependencies
 
 For development and integration testing in this workspace, you may use source from a component's upstream repository in place of its published crates.io package, including fixes that have merged ahead of a crate release. Use the component's submodule checkout with a workspace-local Cargo override. For CLI and MCP integration, run `python3 scripts/check.py` to apply the local overrides and verify that Cargo resolved them.
