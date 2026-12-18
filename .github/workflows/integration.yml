@@ -37,8 +37,9 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          submodules: recursive
           persist-credentials: false
+      - name: Check out the pinned plugin submodule
+        run: git submodule update --init --depth 1 -- plugins
       - name: Native plugin tests (published dependencies)
         working-directory: plugins/claude-code/native
         run: |
