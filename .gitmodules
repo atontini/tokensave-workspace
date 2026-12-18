@@ -18,3 +18,7 @@
 	path = benchmarks
 	url = https://github.com/tokensave-dev/tokensave-benchmarks.git
 	branch = main
+[submodule "tui"]
+	path = tui
+	url = https://github.com/tokensave-dev/tokensave-tui.git
+	branch = main
