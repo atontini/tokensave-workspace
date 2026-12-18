@@ -18,8 +18,8 @@ jobs:
           persist-credentials: false
       - name: Install Rust
         run: rustup toolchain install "$WORKSPACE_RUST_VERSION" --profile minimal
-      - name: Check local dependencies
-        run: python3 scripts/check.py --build-cli
+      - name: Check local dependencies and test MCP over stdio
+        run: python3 scripts/check.py --build-cli --test-mcp
         env:
           RUSTUP_TOOLCHAIN: ${{ env.WORKSPACE_RUST_VERSION }}
       - name: Plugin contract and real CLI smoke tests
