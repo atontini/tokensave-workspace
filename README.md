@@ -21,6 +21,7 @@ git submodule update --init --recursive
 | [mcp](https://github.com/tokensave-dev/tokensave-mcp) | MCP server and agent hooks |
 | [plugins](https://github.com/tokensave-dev/tokensave-plugins) | Agent integrations |
 | [benchmarks](https://github.com/tokensave-dev/tokensave-benchmarks) | Evaluation and benchmarks |
+| [tui](https://github.com/tokensave-dev/tokensave-tui) | Interactive terminal interface |
 | [lite-treesitters](https://github.com/tokensave-dev/tokensave-lite-treesitters) | Lite Tree-sitter grammar bundle |
 
 ## Local integration checks
