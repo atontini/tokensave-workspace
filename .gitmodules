@@ -21,4 +21,7 @@
 [submodule "tui"]
 	path = tui
 	url = https://github.com/tokensave-dev/tokensave-tui.git
+[submodule "lite-treesitters"]
+	path = lite-treesitters
+	url = https://github.com/tokensave-dev/tokensave-lite-treesitters.git
 	branch = main

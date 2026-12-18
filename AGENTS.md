@@ -15,6 +15,10 @@ Examples:
 
 Respect any additional component-specific contribution requirements. Do not rewrite existing commit history solely to enforce this convention.
 
+## Submodule pins
+
+Start workspace work from the recorded submodule revisions. Do not automatically advance submodules to their latest commits. Update only the pins required for the task, after the target commits are available upstream, and review those pin changes in a workspace PR.
+
 ## Upstream source dependencies
 
 For development and integration testing in this workspace, you may use source from a component's upstream repository in place of its published crates.io package, including fixes that have merged ahead of a crate release. Use the component's submodule checkout with a workspace-local Cargo override. For CLI and MCP integration, run `python3 scripts/check.py` to apply the local overrides and verify that Cargo resolved them.
@@ -34,3 +38,32 @@ Once the fixtures pass and the benchmark run succeeds, describe support in terms
 Use the latest stable Rust toolchain for development, compilation, tests and linting. Verify the installed version with `rustc --version` before running Rust checks and update with `rustup update stable` when necessary. The current documented development baseline is Rust 1.100.1.
 
 Respect explicit component toolchain pins and CI compatibility checks. If a pin prevents using the latest stable release, report the discrepancy rather than silently changing the pin or using nightly. Keep the workspace README aligned with the verified development baseline.
+
+## Organization-wide GitHub issue label colors
+
+When creating, applying or maintaining issue labels in any `tokensave-dev`
+repository, use the same label names and colors throughout the organization.
+
+| Canonical label | Color (hex) | Meaning |
+| --- | --- | --- |
+| `P0-critical` | `#8B0000` | Critical, release-blocking or urgent |
+| `P1-high` | `#B60205` | High priority |
+| `P2-medium` | `#FBCA04` | Medium priority |
+| `P3-low` | `#0E8A16` | Low priority |
+| `pending-verification` | `#BFD4F2` | Awaiting reporter feedback or reproduction |
+
+- Apply one canonical priority label to each open issue based on evidence,
+  impact and urgency. Keep type and topic labels (such as `bug`,
+  `enhancement`, `performance`, `database` and `testing`) separate.
+- Check existing label names and hex colors before applying or creating them.
+  If a shared label is missing, create it with its standardized color instead
+  of allowing GitHub to create a gray label implicitly. If its color differs,
+  correct the existing label in place; preserve descriptions and assignments.
+- Treat `P0` and `priority: medium` as legacy names: if present, use the matching
+  P0 and P2 colors respectively. Prefer the canonical names for new work.
+- For other shared labels, match the existing `tokensave-cli` label of the
+  same name. Preserve repository-specific labels, existing issue status and
+  unrelated metadata. Never delete or rename labels solely to change a color.
+- If the integration cannot edit label definitions, report the discrepancy
+  and request an authorized GitHub CLI/API or UI action rather than marking it
+  as fixed.
